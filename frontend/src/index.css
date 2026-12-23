@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-mist: #e9f0ec;
+  --color-line: #cbd9d1;
+  --color-ink: #15261e;
+  --color-moss: #4a6357;
+  --color-pine: #1d5c45;
+  --color-pine-deep: #123f2f;
+  --color-hazel: #b9652b;
+  --color-alert: #a3271f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-mist font-sans text-ink antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 2px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Hazel's replies are Markdown */
+.reply {
+  overflow-wrap: anywhere;
+}
+.reply > * + * {
+  margin-top: 0.6rem;
+}
+.reply ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+.reply ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.reply table {
+  display: block;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+.reply th,
+.reply td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.35rem 1.25rem 0.35rem 0;
+  text-align: left;
+  overflow-wrap: normal;
+}
+
+.hazel-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+.hazel-tail {
+  transform-origin: 88px 104px;
+}
+.hazel-busy .hazel-tail {
+  animation: sway 0.7s ease-in-out infinite alternate;
+}
+.hazel-busy .hazel-pupils {
+  animation: read 1.2s ease-in-out infinite alternate;
+}
+@keyframes blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(6deg); }
+}
+@keyframes read {
+  from { transform: translateX(-2px); }
+  to { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

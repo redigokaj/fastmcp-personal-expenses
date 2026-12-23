@@ -1,0 +1,59 @@
+name: expense-tracker
+
+services:
+  # SQLite is a file, not a server. This service owns it: it creates and seeds the database on the
+  # shared volume, then exits. The backend waits for it to finish.
+  sqlite:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: expense-tracker-backend
+    command: ["init-db"]
+    env_file: .env
+    volumes:
+      - expenses-data:/data
+
+  backend:
+    image: expense-tracker-backend  # built by the sqlite service
+    pull_policy: never
+    env_file: .env
+    volumes:
+      - expenses-data:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      sqlite:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional public link to the MCP endpoint:  docker compose --profile tunnel up
+  tunnel:
+    image: expense-tracker-backend
+    pull_policy: never
+    command: ["tunnel"]
+    profiles: ["tunnel"]
+    env_file: .env
+    volumes:
+      - expenses-data:/data
+    depends_on:
+      sqlite:
+        condition: service_completed_successfully
+
+volumes:
+  expenses-data:
