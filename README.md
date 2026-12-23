@@ -1,4 +1,4 @@
-# Expense Tracker: personal expenses over MCP
+# MCP Server with FastMCP, Groq and Gradio
 
 A year of fictional household expenses (laptop, phone, utilities, car insurance, school fees and
 more) in SQLite, exposed through a JWT-protected MCP server. Ask about them in the web chat, where
